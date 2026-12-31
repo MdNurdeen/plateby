@@ -73,3 +73,4 @@ h1{font-size:clamp(40px,5vw,66px)}
 @media(max-width:620px){.scene .tab{display:none}.scene .ph{right:auto;left:50%;top:5%;width:262px;translate:-50% 0}}
 /* poster and bag cards on the counter */
 .sheets{position:relative;padding:0 0 9% 14%}.sheets img{width:72%;border-radius:4px;box-shadow:0 1px 2px #1c151033,0 18px 40px #1c151026}.sheets img:first-child{position:absolute;left:0;bottom:0;width:56%;rotate:-5deg}.sheets img:last-child{position:relative;margin-left:auto;rotate:2deg}
+.price { margin: 14px 0 6px; font-size: 22px; } .price b { font: 700 clamp(56px, 8vw, 88px)/1 Outfit, sans-serif; letter-spacing: -.03em; }
