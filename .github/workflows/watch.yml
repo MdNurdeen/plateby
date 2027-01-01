@@ -1,0 +1,24 @@
+name: Is everything up?
+# Every half hour. When something is down three times in a row, this run fails and GitHub emails the owner of the repository.
+on:
+  schedule: [{ cron: "13,43 * * * *" }]
+  workflow_dispatch:
+permissions: {}
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Website, ordering page, restaurant app and server
+        run: |
+          KEY=sb_publishable_XHR2eTewZrJ3ONryrGi00w_aO3GtTvi; DB=https://rdvoqnplljmwikmqquuw.supabase.co
+          try() { name=$1; want=$2; shift 2; for i in 1 2 3; do if curl -sSfL -m 25 "$@" | grep -q "$want"; then echo "OK   $name"; return 0; fi; sleep 40; done; echo "::error::$name is down"; BAD=1; }
+          BAD=0
+          try "plateby.com" "<title>PlateBy" https://plateby.com/
+          try "plateby.ca" "<title>PlateBy" https://plateby.ca/
+          try "Ordering page" "Order online" "https://order.plateby.com/?restaurant=punjabi-kitchen"
+          try "Restaurant app" "PlateBy restaurant app" https://order.plateby.com/restaurant/
+          try "Driver app" "PlateBy Driver" https://mdnurdeen.github.io/delivery-apps/driver/
+          try "Menu from the server" '"items"' -H "apikey: $KEY" -H "content-type: application/json" -d '{"p_slug":"punjabi-kitchen"}' $DB/rest/v1/rpc/get_public_shelf
+          try "Order alerts" '"ok":true' -H "content-type: application/json" -d '{"action":"key"}' $DB/functions/v1/order-alert
+          exit $BAD
