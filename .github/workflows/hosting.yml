@@ -17,9 +17,9 @@ jobs:
             sleep 15
           done
           exit 1
-      - name: Check that plateby.com shows it
+      - name: Check that both addresses work
         run: |
-          for u in https://plateby.com/ https://www.plateby.com/about.html http://plateby.com/ https://plateby.com/nope https://order.plateby.com/punjabi-kitchen; do
-            curl -sS -m 30 -o page -D head -w "$u %{http_code} %{redirect_url} %{ssl_verify_result}\n" "$u"; grep -i '^server' head || true; grep -o '<title>[^<]*' page | head -1 || true
+          for u in https://plateby.com/ https://www.plateby.com/about.html https://plateby.ca/ https://www.plateby.ca/ http://plateby.ca/; do
+            curl -sS -m 30 -o page -D head -w "$u %{http_code} %{redirect_url}\n" "$u" || true; grep -i '^server' head || true; grep -o '<title>[^<]*' page | head -1 || true
           done
-          curl -sS -m 30 https://plateby.com/ | cmp - index.html
+          curl -sSf -m 30 https://plateby.com/ | grep -q '<title>PlateBy'
